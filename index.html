@@ -566,103 +566,500 @@ footer {
     opacity: 1;
     transform: none;
 }
-@media(max-width:780px) {
+/* Tablet layout */
+@media (max-width: 780px) {
+    header {
+        height: 74px;
+    }
+
     .links {
         display: none;
         position: absolute;
         top: 74px;
         left: 0;
         right: 0;
-        padding: 20px;
-        background: #111;
+        z-index: 12;
+        padding: 12px 20px 18px;
+        background: rgba(15, 15, 17, .98);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px #0008;
         flex-direction: column;
+        gap: 0;
     }
+
     .links.open {
         display: flex;
     }
-    .menu {
+
+    .links a {
         display: block;
+        padding: 13px 2px;
+        font-size: 12px;
+        border-bottom: 1px solid #ffffff12;
     }
-    .heroGrid,.aboutGrid {
+
+    .links a:last-child {
+        border-bottom: 0;
+    }
+
+    .menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+    }
+
+    .heroGrid,
+    .aboutGrid {
         grid-template-columns: 1fr;
+        gap: 24px;
     }
+
+    .heroGrid > div:first-child {
+        max-width: 620px;
+    }
+
     .visual {
         height: 300px;
     }
+
     .orb {
         width: 230px;
         height: 230px;
     }
+
     .head {
         display: block;
     }
+
     .head p {
         margin-top: 12px;
     }
+
     .grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aboutGrid {
+        gap: 28px;
+    }
+
+    .monogram {
+        height: 230px;
     }
 }
-@media(max-width:520px) {
-    .wrap {
-        width: calc(100% - 30px);
+
+/* Phone layout */
+@media (max-width: 520px) {
+    html,
+    body {
+        width: 100%;
+        overflow-x: clip;
     }
+
+    .wrap {
+        width: calc(100% - 28px);
+    }
+
     header {
         height: 66px;
     }
+
+    .nav {
+        gap: 8px;
+    }
+
     .links {
         top: 66px;
     }
+
     .logo {
-        font-size: 18px;
+        flex: 0 0 auto;
+        font-size: 17px;
+        letter-spacing: 2.5px;
     }
+
+    .right {
+        flex: 0 0 auto;
+        gap: 6px;
+    }
+
     .lang {
-        padding: 8px;
-    }
-    .cart {
-        padding: 9px;
-    }
-    .hero {
-        padding: 55px 0;
-    }
-    h1 {
-        font-size: 48px;
-    }
-    .visual {
-        height: 260px;
-    }
-    .orb {
-        width: 200px;
-        height: 200px;
-    }
-    .grid {
-        gap: 10px;
-    }
-    .art {
-        height: 140px;
-    }
-    .art strong {
-        font-size: 19px;
-    }
-    .body {
-        padding: 12px;
-    }
-    .body h3 {
-        font-size: 13px;
-    }
-    .body p {
+        min-height: 40px;
+        padding: 8px 9px;
         font-size: 10px;
-        min-height: 58px;
     }
+
+    .cart {
+        min-height: 40px;
+        padding: 8px 9px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .cart b {
+        padding: 2px 5px;
+        margin-left: 2px;
+    }
+
+    .menu {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+    .hero {
+        padding: 54px 0 38px;
+    }
+
+    .heroGrid,
+    .aboutGrid {
+        gap: 16px;
+    }
+
+    .kicker {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .kicker:before {
+        width: 20px;
+        margin-right: 8px;
+    }
+
+    h1 {
+        max-width: 100%;
+        margin: 17px 0;
+        font-size: clamp(40px, 11.5vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -2.7px;
+        overflow-wrap: normal;
+    }
+
+    .hero p,
+    .desc {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .actions {
+        gap: 9px;
+        margin-top: 22px;
+    }
+
+    .actions .btn {
+        flex: 1 1 145px;
+        min-height: 44px;
+        padding: 13px 11px;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .visual {
+        height: 225px;
+        margin-top: 2px;
+    }
+
+    .orb {
+        width: 185px;
+        height: 185px;
+    }
+
+    .visual strong {
+        font-size: 20px;
+        letter-spacing: 5px;
+    }
+
+    .marquee {
+        padding: 13px 0;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    section.content {
+        padding: 56px 0;
+    }
+
+    .head {
+        margin-bottom: 22px;
+    }
+
+    .head h2,
+    .about h2,
+    .cta h2 {
+        font-size: clamp(29px, 8.5vw, 39px);
+        line-height: 1.12;
+        letter-spacing: -1.5px;
+    }
+
+    .head p {
+        max-width: 100%;
+        font-size: 11px;
+        line-height: 1.75;
+    }
+
+    .filters {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 7px;
+        margin: 0 -14px 18px;
+        padding: 0 14px 5px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 9px 12px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    /* Horizontal service cards use the available phone width better. */
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .card {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        min-width: 0;
+    }
+
+    .art {
+        height: 100%;
+        min-height: 152px;
+    }
+
+    .art:before {
+        width: 76px;
+        height: 76px;
+    }
+
+    .art small {
+        top: 10px;
+        left: 9px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .art strong {
+        max-width: 100%;
+        padding: 4px;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .body {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: center;
+        padding: 13px;
+    }
+
+    .body h3 {
+        margin: 0 0 5px;
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .body p {
+        min-height: 0;
+        margin: 0 0 10px;
+        font-size: 10px;
+        line-height: 1.55;
+    }
+
+    .body .row:last-child {
+        margin-top: auto;
+    }
+
     .price {
         font-size: 10px;
+        line-height: 1.35;
     }
+
+    .add {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
     .steps {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
+
+    .step {
+        padding-top: 14px;
+    }
+
+    .step h3 {
+        font-size: 16px;
+    }
+
+    .step p,
+    .about p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .monogram {
+        height: 185px;
+        font-size: 25px;
+    }
+
+    .cta {
+        padding: 52px 0;
+    }
+
+    .cta p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .cta .btn {
+        min-height: 44px;
+        padding: 14px 18px;
+    }
+
+    footer {
+        padding: 24px 0;
+    }
+
     .foot {
         align-items: flex-start;
         flex-direction: column;
+        gap: 16px;
+    }
+
+    .footlinks {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .drawer {
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .drawerHead h3 {
+        font-size: 20px;
+    }
+
+    .close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+    }
+
+    .items {
+        min-height: 0;
+    }
+
+    .item {
+        gap: 12px;
+    }
+
+    .qty {
+        gap: 10px;
+    }
+
+    .qty button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .checkout {
+        min-height: 48px;
+    }
+
+    .toast {
+        width: min(92vw, 360px);
+        padding: 12px 14px;
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 360px) {
+    .wrap {
+        width: calc(100% - 24px);
+    }
+
+    .logo {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .right {
+        gap: 4px;
+    }
+
+    .lang {
+        padding: 7px;
+    }
+
+    .cart {
+        padding: 7px;
+    }
+
+    .menu {
+        width: 37px;
+        height: 40px;
+    }
+
+    .card {
+        grid-template-columns: 92px minmax(0, 1fr);
+    }
+
+    .art {
+        min-height: 148px;
+    }
+
+    .body {
+        padding: 11px;
+    }
+
+    .body h3 {
+        font-size: 12px;
+    }
+
+    .body p,
+    .price {
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
     </style>
@@ -706,7 +1103,7 @@ footer {
      EN
     </option>
    </select>
-   <button class="cart" id="openCart">
+   <button class="cart" id="openCart" type="button" aria-label="Open shopping cart">
     <span data-t="cart">
      Cart
     </span>
@@ -714,7 +1111,7 @@ footer {
      0
     </b>
    </button>
-   <button class="menu" id="menu">
+   <button class="menu" id="menu" type="button" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false">
     ☰
    </button>
   </div>
@@ -1401,7 +1798,9 @@ function closeCart() {
 }
 
 function toggleMobileMenu() {
-    document.getElementById("links").classList.toggle("open");
+    const menu = document.getElementById("menu");
+    const isOpen = document.getElementById("links").classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(isOpen));
 }
 
 // ------------------------------------------------------------
@@ -1481,6 +1880,7 @@ languageSelect.addEventListener("change", (event) => {
 document.querySelectorAll(".links a").forEach((link) => {
     link.addEventListener("click", () => {
         document.getElementById("links").classList.remove("open");
+        document.getElementById("menu").setAttribute("aria-expanded", "false");
     });
 });
 
