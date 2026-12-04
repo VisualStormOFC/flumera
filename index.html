@@ -1,52 +1,1508 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090a"><title>FLUMÉRA — Creative Studio</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
-:root{--bg:#09090a;--panel:#141416;--white:#f4f4f2;--muted:#99999e;--line:#ffffff20}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}button,select{font:inherit;cursor:pointer}header{height:74px;position:sticky;top:0;z-index:10;background:#09090adc;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font:800 23px Manrope;letter-spacing:5px}.logo span{color:#aaa}.links{display:flex;gap:25px}.links a{font-size:11px;color:#aaa}.links a:hover{color:white}.right{display:flex;gap:9px;align-items:center}.lang{background:#151517;border:1px solid var(--line);border-radius:30px;padding:9px 11px;color:#ddd;font-size:11px}.lang option{background:#111}.cart,.menu{background:transparent;border:1px solid var(--line);color:white;border-radius:30px;padding:10px 14px;font-size:12px}.cart b{background:#eee;color:#111;border-radius:50%;padding:2px 6px;margin-left:4px}.menu{display:none}
-.hero{padding:90px 0;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:600px;height:600px;right:-250px;top:-300px;background:radial-gradient(circle,#ffffff20,transparent 70%)}.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;z-index:1}.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#aaa}.kicker:before{content:"";display:inline-block;width:28px;height:1px;background:#aaa;vertical-align:middle;margin-right:12px}h1{font:800 clamp(48px,6vw,78px)/1.05 Manrope;letter-spacing:-4px;margin:20px 0}h1 span,.silver{color:#aeb0b5}.hero p,.desc{color:#999;line-height:1.9;font-size:13px;max-width:500px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{padding:14px 20px;background:#eee;color:#111;border:1px solid #eee;border-radius:3px;font-size:11px;font-weight:700;display:inline-block;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #fff2}.btn.outline{background:transparent;color:#eee}.visual{height:390px;display:grid;place-items:center;position:relative}.orb{width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#aeb0b5 22%,#44464b 52%,#111 75%);box-shadow:inset -25px -25px 45px #000b,0 30px 80px #000;animation:float 7s ease-in-out infinite}.visual strong{position:absolute;font:800 25px Manrope;letter-spacing:7px;text-shadow:0 2px 20px #000}@keyframes float{50%{transform:translateY(-15px) rotate(5deg)}}.marquee{border-block:1px solid var(--line);padding:16px;overflow:hidden;white-space:nowrap;font-size:10px;letter-spacing:4px;color:#aaa}.marquee span{display:inline-block;padding-left:100%;animation:marquee 24s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
-section.content{padding:78px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}.head h2,.about h2,.cta h2{font:700 clamp(32px,4vw,48px) Manrope;letter-spacing:-2px;margin:12px 0 0}.head p{max-width:350px;color:#999;font-size:12px;line-height:1.8}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{background:none;color:#aaa;border:1px solid var(--line);padding:9px 14px;font-size:11px}.filter.active,.filter:hover{background:#eee;color:#111}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);transition:.3s;opacity:0;transform:translateY(18px)}.card.show{opacity:1;transform:none}.card:hover{transform:translateY(-5px);border-color:#888}.art{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#29292d,#101012);position:relative;overflow:hidden}.card:nth-child(3n+2) .art{background:linear-gradient(135deg,#d2d2d0,#77787b)}.art:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #ffffff66;transform:rotate(45deg)}.art strong{z-index:1;font:800 25px Manrope;letter-spacing:3px}.card:nth-child(3n+2) .art strong{color:#111}.art small{position:absolute;top:14px;left:15px;font-size:9px;letter-spacing:2px;color:#aaa}.body{padding:18px}.body h3{font:700 16px Manrope;margin:0 0 8px}.body p{font-size:11px;color:#999;line-height:1.7;min-height:38px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:12px;font-weight:700}.add{width:33px;height:33px;background:none;border:1px solid #777;color:white;font-size:20px}.add:hover{background:white;color:#111}
-.process{background:#121214;border-block:1px solid var(--line)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.step{border-top:1px solid #666;padding-top:18px}.step small{color:#888;letter-spacing:2px}.step h3{font:700 18px Manrope}.step p,.about p{font-size:12px;line-height:1.9;color:#999}.aboutGrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.monogram{height:290px;background:linear-gradient(140deg,#ddd,#62646a 60%,#151517);display:grid;place-items:center;color:#111;font:800 30px Manrope;letter-spacing:5px}.cta{background:#e5e5e2;color:#111;text-align:center;padding:70px 0}.cta .kicker{color:#555}.cta p{font-size:12px;color:#666}.cta .btn{background:#111;color:white;border-color:#111}footer{padding:28px 0;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot small{color:#888;font-size:10px}.footlinks{display:flex;gap:20px}.footlinks a{font-size:11px;color:#aaa}
-.overlay{position:fixed;inset:0;background:#000b;z-index:20;opacity:0;pointer-events:none;transition:.3s}.overlay.open{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:21;right:0;top:0;bottom:0;width:min(420px,100%);background:#131315;padding:24px;display:flex;flex-direction:column;transform:translateX(105%);transition:.3s}.drawer.open{transform:none}.drawerHead,.total{display:flex;justify-content:space-between;align-items:center}.drawerHead{border-bottom:1px solid var(--line);padding-bottom:15px}.drawerHead h3{font:700 22px Manrope}.close{border:0;background:none;color:white;font-size:25px}.items{flex:1;overflow:auto}.empty{text-align:center;color:#999;padding:45px 0;font-size:12px}.item{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.item strong{font-size:12px}.item small{display:block;color:#999;margin-top:5px}.qty{display:flex;gap:9px;align-items:center;margin-top:8px}.qty button{background:none;color:white;border:1px solid #777;width:24px;height:24px}.cartFoot{border-top:1px solid var(--line);padding-top:15px}.total{font-size:13px;font-weight:700;margin-bottom:15px}.checkout{width:100%;padding:14px;background:#eee;color:#111;border:0;font-weight:700;font-size:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#eee;color:#111;padding:12px 18px;font-size:11px;transition:.25s;z-index:40}.toast.on{opacity:1;transform:translate(-50%,0)}.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.show{opacity:1;transform:none}
-@media(max-width:780px){.links{display:none;position:absolute;top:74px;left:0;right:0;padding:20px;background:#111;flex-direction:column}.links.open{display:flex}.menu{display:block}.heroGrid,.aboutGrid{grid-template-columns:1fr}.visual{height:300px}.orb{width:230px;height:230px}.head{display:block}.head p{margin-top:12px}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.wrap{width:calc(100% - 30px)}header{height:66px}.links{top:66px}.logo{font-size:18px}.lang{padding:8px}.cart{padding:9px}.hero{padding:55px 0}h1{font-size:48px}.visual{height:260px}.orb{width:200px;height:200px}.grid{gap:10px}.art{height:140px}.art strong{font-size:19px}.body{padding:12px}.body h3{font-size:13px}.body p{font-size:10px;min-height:58px}.price{font-size:10px}.steps{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}}
-</style></head>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09090a">
+    <meta name="description" content="FLUMÉRA Creative Studio — layanan desain grafis, branding, konten digital, foto, video, dan visual 3D.">
+    <title>FLUMÉRA — Creative Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg: #09090a;
+    --panel: #141416;
+    --white: #f4f4f2;
+    --muted: #99999e;
+    --line: #ffffff20;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans',sans-serif;
+}
+.wrap {
+    width: min(1120px,calc(100% - 40px));
+    margin: auto;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,select {
+    font: inherit;
+    cursor: pointer;
+}
+header {
+    height: 74px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #09090adc;
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+.nav {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    font: 800 23px Manrope;
+    letter-spacing: 5px;
+}
+.logo span {
+    color: #aaa;
+}
+.links {
+    display: flex;
+    gap: 25px;
+}
+.links a {
+    font-size: 11px;
+    color: #aaa;
+}
+.links a:hover {
+    color: white;
+}
+.right {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+.lang {
+    background: #151517;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 9px 11px;
+    color: #ddd;
+    font-size: 11px;
+}
+.lang option {
+    background: #111;
+}
+.cart,.menu {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: white;
+    border-radius: 30px;
+    padding: 10px 14px;
+    font-size: 12px;
+}
+.cart b {
+    background: #eee;
+    color: #111;
+    border-radius: 50%;
+    padding: 2px 6px;
+    margin-left: 4px;
+}
+.menu {
+    display: none;
+}
+.hero {
+    padding: 90px 0;
+    overflow: hidden;
+    position: relative;
+}
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    right: -250px;
+    top: -300px;
+    background: radial-gradient(circle,#ffffff20,transparent 70%);
+}
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+.kicker {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aaa;
+}
+.kicker:before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: #aaa;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+h1 {
+    font: 800 clamp(48px,6vw,78px)/1.05 Manrope;
+    letter-spacing: -4px;
+    margin: 20px 0;
+}
+h1 span,.silver {
+    color: #aeb0b5;
+}
+.hero p,.desc {
+    color: #999;
+    line-height: 1.9;
+    font-size: 13px;
+    max-width: 500px;
+}
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 14px 20px;
+    background: #eee;
+    color: #111;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+    transition: .25s;
+}
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #fff2;
+}
+.btn.outline {
+    background: transparent;
+    color: #eee;
+}
+.visual {
+    height: 390px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+.orb {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,#fff,#aeb0b5 22%,#44464b 52%,#111 75%);
+    box-shadow: inset -25px -25px 45px #000b,0 30px 80px #000;
+    animation: float 7s ease-in-out infinite;
+}
+.visual strong {
+    position: absolute;
+    font: 800 25px Manrope;
+    letter-spacing: 7px;
+    text-shadow: 0 2px 20px #000;
+}
+@keyframes float {
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+.marquee {
+    border-block: 1px solid var(--line);
+    padding: 16px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+.marquee span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 24s linear infinite;
+}
+@keyframes marquee {
+    to {
+        transform: translateX(-100%);
+    }
+}
+section.content {
+    padding: 78px 0;
+}
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+.head h2,.about h2,.cta h2 {
+    font: 700 clamp(32px,4vw,48px) Manrope;
+    letter-spacing: -2px;
+    margin: 12px 0 0;
+}
+.head p {
+    max-width: 350px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+}
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+.filter {
+    background: none;
+    color: #aaa;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    font-size: 11px;
+}
+.filter.active,.filter:hover {
+    background: #eee;
+    color: #111;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: .3s;
+    opacity: 0;
+    transform: translateY(18px);
+}
+.card.show {
+    opacity: 1;
+    transform: none;
+}
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #888;
+}
+.art {
+    height: 190px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#29292d,#101012);
+    position: relative;
+    overflow: hidden;
+}
+.card:nth-child(3n+2) .art {
+    background: linear-gradient(135deg,#d2d2d0,#77787b);
+}
+.art:before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border: 1px solid #ffffff66;
+    transform: rotate(45deg);
+}
+.art strong {
+    z-index: 1;
+    font: 800 25px Manrope;
+    letter-spacing: 3px;
+}
+.card:nth-child(3n+2) .art strong {
+    color: #111;
+}
+.art small {
+    position: absolute;
+    top: 14px;
+    left: 15px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+.body {
+    padding: 18px;
+}
+.body h3 {
+    font: 700 16px Manrope;
+    margin: 0 0 8px;
+}
+.body p {
+    font-size: 11px;
+    color: #999;
+    line-height: 1.7;
+    min-height: 38px;
+}
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.price {
+    font-size: 12px;
+    font-weight: 700;
+}
+.add {
+    width: 33px;
+    height: 33px;
+    background: none;
+    border: 1px solid #777;
+    color: white;
+    font-size: 20px;
+}
+.add:hover {
+    background: white;
+    color: #111;
+}
+.process {
+    background: #121214;
+    border-block: 1px solid var(--line);
+}
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+.step {
+    border-top: 1px solid #666;
+    padding-top: 18px;
+}
+.step small {
+    color: #888;
+    letter-spacing: 2px;
+}
+.step h3 {
+    font: 700 18px Manrope;
+}
+.step p,.about p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #999;
+}
+.aboutGrid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+    align-items: center;
+}
+.monogram {
+    height: 290px;
+    background: linear-gradient(140deg,#ddd,#62646a 60%,#151517);
+    display: grid;
+    place-items: center;
+    color: #111;
+    font: 800 30px Manrope;
+    letter-spacing: 5px;
+}
+.cta {
+    background: #e5e5e2;
+    color: #111;
+    text-align: center;
+    padding: 70px 0;
+}
+.cta .kicker {
+    color: #555;
+}
+.cta p {
+    font-size: 12px;
+    color: #666;
+}
+.cta .btn {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.foot small {
+    color: #888;
+    font-size: 10px;
+}
+.footlinks {
+    display: flex;
+    gap: 20px;
+}
+.footlinks a {
+    font-size: 11px;
+    color: #aaa;
+}
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+.overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.drawer {
+    position: fixed;
+    z-index: 21;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(420px,100%);
+    background: #131315;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(105%);
+    transition: .3s;
+}
+.drawer.open {
+    transform: none;
+}
+.drawerHead,.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.drawerHead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+}
+.drawerHead h3 {
+    font: 700 22px Manrope;
+}
+.close {
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 25px;
+}
+.items {
+    flex: 1;
+    overflow: auto;
+}
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 45px 0;
+    font-size: 12px;
+}
+.item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.item strong {
+    font-size: 12px;
+}
+.item small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+}
+.qty {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin-top: 8px;
+}
+.qty button {
+    background: none;
+    color: white;
+    border: 1px solid #777;
+    width: 24px;
+    height: 24px;
+}
+.cartFoot {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
+.total {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.checkout {
+    width: 100%;
+    padding: 14px;
+    background: #eee;
+    color: #111;
+    border: 0;
+    font-weight: 700;
+    font-size: 11px;
+}
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    opacity: 0;
+    background: #eee;
+    color: #111;
+    padding: 12px 18px;
+    font-size: 11px;
+    transition: .25s;
+    z-index: 40;
+}
+.toast.on {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: .7s;
+}
+.reveal.show {
+    opacity: 1;
+    transform: none;
+}
+@media(max-width:780px) {
+    .links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #111;
+        flex-direction: column;
+    }
+    .links.open {
+        display: flex;
+    }
+    .menu {
+        display: block;
+    }
+    .heroGrid,.aboutGrid {
+        grid-template-columns: 1fr;
+    }
+    .visual {
+        height: 300px;
+    }
+    .orb {
+        width: 230px;
+        height: 230px;
+    }
+    .head {
+        display: block;
+    }
+    .head p {
+        margin-top: 12px;
+    }
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+@media(max-width:520px) {
+    .wrap {
+        width: calc(100% - 30px);
+    }
+    header {
+        height: 66px;
+    }
+    .links {
+        top: 66px;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    .lang {
+        padding: 8px;
+    }
+    .cart {
+        padding: 9px;
+    }
+    .hero {
+        padding: 55px 0;
+    }
+    h1 {
+        font-size: 48px;
+    }
+    .visual {
+        height: 260px;
+    }
+    .orb {
+        width: 200px;
+        height: 200px;
+    }
+    .grid {
+        gap: 10px;
+    }
+    .art {
+        height: 140px;
+    }
+    .art strong {
+        font-size: 19px;
+    }
+    .body {
+        padding: 12px;
+    }
+    .body h3 {
+        font-size: 13px;
+    }
+    .body p {
+        font-size: 10px;
+        min-height: 58px;
+    }
+    .price {
+        font-size: 10px;
+    }
+    .steps {
+        grid-template-columns: 1fr;
+    }
+    .foot {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">FLUM<span>É</span>RA</a><nav class="links" id="links"><a href="#home" data-t="home">HOME</a><a href="#services" data-t="services">SERVICES</a><a href="#process" data-t="process">PROCESS</a><a href="#about" data-t="about">ABOUT</a><a href="#contact" data-t="contact">CONTACT</a></nav><div class="right"><select class="lang" id="lang" aria-label="Language"><option value="auto">Auto</option><option value="id">ID</option><option value="en">EN</option></select><button class="cart" id="openCart"><span data-t="cart">Cart</span> <b id="count">0</b></button><button class="menu" id="menu">☰</button></div></div></header>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">
+   FLUM
+   <span>
+    &Eacute;
+   </span>
+   RA
+  </a>
+  <nav class="links" id="links">
+   <a data-t="home" href="#home">
+    HOME
+   </a>
+   <a data-t="services" href="#services">
+    SERVICES
+   </a>
+   <a data-t="process" href="#process">
+    PROCESS
+   </a>
+   <a data-t="about" href="#about">
+    ABOUT
+   </a>
+   <a data-t="contact" href="#contact">
+    CONTACT
+   </a>
+  </nav>
+  <div class="right">
+   <select aria-label="Language" class="lang" id="lang">
+    <option value="auto">
+     Auto
+    </option>
+    <option value="id">
+     ID
+    </option>
+    <option value="en">
+     EN
+    </option>
+   </select>
+   <button class="cart" id="openCart">
+    <span data-t="cart">
+     Cart
+    </span>
+    <b id="count">
+     0
+    </b>
+   </button>
+   <button class="menu" id="menu">
+    ☰
+   </button>
+  </div>
+ </div>
+</header>
 <main>
-<section class="hero" id="home"><div class="wrap heroGrid"><div class="reveal"><div class="kicker" data-t="kicker">Independent creative studio</div><h1 data-t-html="heroTitle">Design that<br>makes an <span>impact.</span></h1><p data-t="heroDesc">A creative space for ideas that deserve to stand out. FLUMÉRA helps brands, businesses, and personal projects come to life with distinctive, polished, and memorable visuals.</p><div class="actions"><a class="btn" href="#services" data-t="explore">EXPLORE SERVICES ↗</a><a class="btn outline" href="#about" data-t="studio">OUR STUDIO</a></div></div><div class="visual reveal"><div class="orb"></div><strong>FLUMÉRA</strong></div></div></section>
-<div class="marquee"><span>BRAND IDENTITY ✳ GRAPHIC DESIGN ✳ SOCIAL MEDIA ✳ PHOTO & VIDEO ✳ 3D VISUAL ✳ BRAND IDENTITY ✳</span></div>
-<section class="content" id="services"><div class="wrap"><div class="head reveal"><div><div class="kicker" data-t="offer">WHAT WE CREATE</div><h2 data-t-html="servicesTitle">Creative <span class="silver">services.</span></h2></div><p data-t="servicesDesc">From building visual identities to creating engaging content. Choose the service that fits your needs.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all" data-t="all">All services</button><button class="filter" data-filter="branding" data-t="branding">Branding</button><button class="filter" data-filter="graphic" data-t="graphic">Graphic design</button><button class="filter" data-filter="digital" data-t="digital">Digital content</button><button class="filter" data-filter="visual" data-t="visual">Photo & 3D</button></div><div class="grid" id="grid"></div></div></section>
-<section class="content process" id="process"><div class="wrap"><div class="head reveal"><div><div class="kicker" data-t="workflow">HOW WE WORK</div><h2 data-t-html="processTitle">From brief to <span class="silver">brilliant.</span></h2></div><p data-t="processDesc">A clear workflow that turns every idea into a thoughtful result.</p></div><div class="steps"><div class="step reveal"><small>01 / <span data-t="discover">DISCOVER</span></small><h3 data-t="step1Title">Tell us your idea.</h3><p data-t="step1Desc">Share your needs, references, and the design goals you want to achieve.</p></div><div class="step reveal"><small>02 / <span data-t="create">CREATE</span></small><h3 data-t="step2Title">We make it real.</h3><p data-t="step2Desc">We develop the concept into purposeful, consistent, detail-driven visuals.</p></div><div class="step reveal"><small>03 / <span data-t="deliver">DELIVER</span></small><h3 data-t="step3Title">Ready to launch.</h3><p data-t="step3Desc">Your final files are delivered in the agreed formats, ready to use.</p></div></div></div></section>
-<section class="content" id="about"><div class="wrap aboutGrid"><div class="monogram reveal">F / STUDIO</div><div class="reveal"><div class="kicker" data-t="aboutKicker">A LITTLE ABOUT US</div><h2 data-t-html="aboutTitle">Creative minds.<br><span class="silver">Clear purpose.</span></h2><p data-t="aboutDesc">FLUMÉRA began with the idea of something that keeps flowing and evolving. We believe design is more than appearance: it communicates, builds character, and creates experiences. Every work starts with a simple idea, shaped with intention and attention to detail.</p></div></div></section>
-<section class="cta" id="contact"><div class="wrap reveal"><div class="kicker" data-t="project">HAVE A PROJECT IN MIND?</div><h2 data-t="ctaTitle">Let's make it remarkable.</h2><p data-t="ctaDesc">Tell us about your creative needs. Let's start your next project together.</p><a class="btn" id="contactWA" href="#" target="_blank" rel="noopener" data-t="start">START A PROJECT ↗</a></div></section>
+ <section class="hero" id="home">
+  <div class="wrap heroGrid">
+   <div class="reveal">
+    <div class="kicker" data-t="kicker">
+     Independent creative studio
+    </div>
+    <h1 data-t-html="heroTitle">
+     Design that
+     <br/>
+     makes an
+     <span>
+      impact.
+     </span>
+    </h1>
+    <p data-t="heroDesc">
+     A creative space for ideas that deserve to stand out. FLUM&Eacute;RA helps brands, businesses, and personal projects come to life with distinctive, polished, and memorable visuals.
+    </p>
+    <div class="actions">
+     <a class="btn" data-t="explore" href="#services">
+      EXPLORE SERVICES &nearrow;
+     </a>
+     <a class="btn outline" data-t="studio" href="#about">
+      OUR STUDIO
+     </a>
+    </div>
+   </div>
+   <div class="visual reveal">
+    <div class="orb">
+    </div>
+    <strong>
+     FLUM&Eacute;RA
+    </strong>
+   </div>
+  </div>
+ </section>
+ <div class="marquee">
+  <span>
+   BRAND IDENTITY ✳ GRAPHIC DESIGN ✳ SOCIAL MEDIA ✳ PHOTO &amp; VIDEO ✳ 3D VISUAL ✳ BRAND IDENTITY ✳
+  </span>
+ </div>
+ <section class="content" id="services">
+  <div class="wrap">
+   <div class="head reveal">
+    <div>
+     <div class="kicker" data-t="offer">
+      WHAT WE CREATE
+     </div>
+     <h2 data-t-html="servicesTitle">
+      Creative
+      <span class="silver">
+       services.
+      </span>
+     </h2>
+    </div>
+    <p data-t="servicesDesc">
+     From building visual identities to creating engaging content. Choose the service that fits your needs.
+    </p>
+   </div>
+   <div class="filters" id="filters">
+    <button class="filter active" data-filter="all" data-t="all">
+     All services
+    </button>
+    <button class="filter" data-filter="branding" data-t="branding">
+     Branding
+    </button>
+    <button class="filter" data-filter="graphic" data-t="graphic">
+     Graphic design
+    </button>
+    <button class="filter" data-filter="digital" data-t="digital">
+     Digital content
+    </button>
+    <button class="filter" data-filter="visual" data-t="visual">
+     Photo &amp; 3D
+    </button>
+   </div>
+   <div class="grid" id="grid">
+   </div>
+  </div>
+ </section>
+ <section class="content process" id="process">
+  <div class="wrap">
+   <div class="head reveal">
+    <div>
+     <div class="kicker" data-t="workflow">
+      HOW WE WORK
+     </div>
+     <h2 data-t-html="processTitle">
+      From brief to
+      <span class="silver">
+       brilliant.
+      </span>
+     </h2>
+    </div>
+    <p data-t="processDesc">
+     A clear workflow that turns every idea into a thoughtful result.
+    </p>
+   </div>
+   <div class="steps">
+    <div class="step reveal">
+     <small>
+      01 /
+      <span data-t="discover">
+       DISCOVER
+      </span>
+     </small>
+     <h3 data-t="step1Title">
+      Tell us your idea.
+     </h3>
+     <p data-t="step1Desc">
+      Share your needs, references, and the design goals you want to achieve.
+     </p>
+    </div>
+    <div class="step reveal">
+     <small>
+      02 /
+      <span data-t="create">
+       CREATE
+      </span>
+     </small>
+     <h3 data-t="step2Title">
+      We make it real.
+     </h3>
+     <p data-t="step2Desc">
+      We develop the concept into purposeful, consistent, detail-driven visuals.
+     </p>
+    </div>
+    <div class="step reveal">
+     <small>
+      03 /
+      <span data-t="deliver">
+       DELIVER
+      </span>
+     </small>
+     <h3 data-t="step3Title">
+      Ready to launch.
+     </h3>
+     <p data-t="step3Desc">
+      Your final files are delivered in the agreed formats, ready to use.
+     </p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="content" id="about">
+  <div class="wrap aboutGrid">
+   <div class="monogram reveal">
+    F / STUDIO
+   </div>
+   <div class="reveal">
+    <div class="kicker" data-t="aboutKicker">
+     A LITTLE ABOUT US
+    </div>
+    <h2 data-t-html="aboutTitle">
+     Creative minds.
+     <br/>
+     <span class="silver">
+      Clear purpose.
+     </span>
+    </h2>
+    <p data-t="aboutDesc">
+     FLUM&Eacute;RA began with the idea of something that keeps flowing and evolving. We believe design is more than appearance: it communicates, builds character, and creates experiences. Every work starts with a simple idea, shaped with intention and attention to detail.
+    </p>
+   </div>
+  </div>
+ </section>
+ <section class="cta" id="contact">
+  <div class="wrap reveal">
+   <div class="kicker" data-t="project">
+    HAVE A PROJECT IN MIND?
+   </div>
+   <h2 data-t="ctaTitle">
+    Let's make it remarkable.
+   </h2>
+   <p data-t="ctaDesc">
+    Tell us about your creative needs. Let's start your next project together.
+   </p>
+   <a class="btn" data-t="start" href="#" id="contactWA" rel="noopener" target="_blank">
+    START A PROJECT &nearrow;
+   </a>
+  </div>
+ </section>
 </main>
-<footer><div class="wrap foot"><div><a class="logo" href="#">FLUMÉRA</a><br><small>Independent creative studio. © <span id="year"></span> FLUMÉRA.</small></div><div class="footlinks"><a href="#home" data-t="home">Home</a><a href="#services" data-t="services">Services</a><a href="#contact" data-t="contact">Contact</a></div></div></footer>
-<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawerHead"><h3 data-t="yourCart">Your cart</h3><button class="close" id="close">×</button></div><div class="items" id="items"></div><div class="cartFoot"><div class="total"><span data-t="total">Estimated total</span><span id="sum">Rp0</span></div><button class="checkout" id="checkout" data-t="checkout">CHECKOUT VIA WHATSAPP ↗</button></div></aside><div class="toast" id="toast"></div>
+<footer>
+ <div class="wrap foot">
+  <div>
+   <a class="logo" href="#">
+    FLUM&Eacute;RA
+   </a>
+   <br/>
+   <small>
+    Independent creative studio. &copy;
+    <span id="year">
+    </span>
+    FLUM&Eacute;RA.
+   </small>
+  </div>
+  <div class="footlinks">
+   <a data-t="home" href="#home">
+    Home
+   </a>
+   <a data-t="services" href="#services">
+    Services
+   </a>
+   <a data-t="contact" href="#contact">
+    Contact
+   </a>
+  </div>
+ </div>
+</footer>
+<div class="overlay" id="overlay">
+</div>
+<aside class="drawer" id="drawer">
+ <div class="drawerHead">
+  <h3 data-t="yourCart">
+   Your cart
+  </h3>
+  <button class="close" id="close">
+   &times;
+  </button>
+ </div>
+ <div class="items" id="items">
+ </div>
+ <div class="cartFoot">
+  <div class="total">
+   <span data-t="total">
+    Estimated total
+   </span>
+   <span id="sum">
+    Rp0
+   </span>
+  </div>
+  <button class="checkout" data-t="checkout" id="checkout">
+   CHECKOUT VIA WHATSAPP &nearrow;
+  </button>
+ </div>
+</aside>
+<div class="toast" id="toast">
+</div>
+
 <script>
-const text={
-id:{home:"BERANDA",services:"LAYANAN",process:"PROSES",about:"TENTANG",contact:"KONTAK",cart:"Keranjang",kicker:"Studio kreatif independen",heroTitle:'Desain yang<br>memberi <span>dampak.</span>',heroDesc:"Ruang kreatif untuk ide yang ingin tampil lebih kuat. FLUMÉRA membantu brand, bisnis, dan proyek personal hadir dengan visual yang berkarakter, rapi, dan berkesan.",explore:"JELAJAHI LAYANAN ↗",studio:"STUDIO KAMI",offer:"APA YANG KAMI BUAT",servicesTitle:'Layanan <span class="silver">kreatif.</span>',servicesDesc:"Dari membangun identitas visual hingga menciptakan konten yang menarik. Pilih layanan sesuai kebutuhanmu.",all:"Semua layanan",branding:"Branding",graphic:"Desain grafis",digital:"Konten digital",visual:"Foto & 3D",workflow:"CARA KAMI BEKERJA",processTitle:'Dari brief menjadi <span class="silver">luar biasa.</span>',processDesc:"Alur kerja yang jelas agar setiap ide berkembang menjadi hasil yang tepat sasaran.",discover:"TEMUKAN",step1Title:"Ceritakan idemu.",step1Desc:"Ceritakan kebutuhan, referensi, dan tujuan desain yang ingin kamu capai.",create:"KREASIKAN",step2Title:"Kami wujudkan.",step2Desc:"Konsep dikembangkan menjadi visual yang terarah, konsisten, dan detail.",deliver:"SERAHKAN",step3Title:"Siap digunakan.",step3Desc:"Hasil akhir dikirim dalam format yang disepakati dan siap digunakan.",aboutKicker:"SEDIKIT TENTANG KAMI",aboutTitle:'Pikiran kreatif.<br><span class="silver">Tujuan yang jelas.</span>',aboutDesc:"FLUMÉRA berangkat dari gagasan tentang sesuatu yang terus mengalir dan berkembang. Kami percaya desain bukan hanya soal tampilan, tetapi juga tentang menyampaikan pesan, membangun karakter, dan menciptakan pengalaman. Setiap karya dimulai dari ide sederhana, lalu dibentuk dengan perhatian pada detail.",project:"PUNYA PROYEK DALAM PIKIRAN?",ctaTitle:"Mari buat sesuatu yang berkesan.",ctaDesc:"Ceritakan kebutuhan kreatifmu. Mari mulai proyek berikutnya bersama FLUMÉRA.",start:"MULAI PROYEK ↗",yourCart:"Keranjangmu",total:"Estimasi total",checkout:"CHECKOUT VIA WHATSAPP ↗",empty:"Keranjangmu masih kosong. Pilih layanan kreatif yang kamu butuhkan.",added:"Layanan ditambahkan ke keranjang ✦",emptyToast:"Keranjang masih kosong",from:"Mulai",order:"Halo FLUMÉRA! Saya tertarik memesan layanan kreatif berikut:",orderEnd:"Mohon info detail brief, revisi, dan estimasi pengerjaan. Terima kasih!",contactMsg:"Halo FLUMÉRA! Saya ingin konsultasi mengenai jasa desain dan kreatif.",made:"DIBUAT UNTUK IDE ANDA",items:[["Logo & Identitas Brand","Logo utama, variasi logo, palet warna, dan panduan identitas visual."],["Desain Media Sosial","Desain feed dan story untuk tampilan media sosial yang konsisten."],["Desain Poster & Flyer","Visual promosi, acara, atau kampanye dengan tata letak komunikatif."],["Edit Foto","Retouch, color grading, dan penyempurnaan foto secara natural."],["Edit Video","Editing video pendek untuk konten, promosi, dan kebutuhan brand."],["Desain & Visual 3D","Visualisasi objek dan komposisi 3D untuk kebutuhan kreatif."],["Desain Kemasan","Desain kemasan yang menarik, fungsional, dan sesuai karakter produk."],["Paket Aset Sosial Brand","Paket aset visual brand untuk kebutuhan komunikasi digital."],["Desain Presentasi","Tata letak presentasi profesional, rapi, dan mudah dipahami."]]},
-en:{home:"HOME",services:"SERVICES",process:"PROCESS",about:"ABOUT",contact:"CONTACT",cart:"Cart",kicker:"Independent creative studio",heroTitle:'Design that<br>makes an <span>impact.</span>',heroDesc:"A creative space for ideas that deserve to stand out. FLUMÉRA helps brands, businesses, and personal projects come to life with distinctive, polished, and memorable visuals.",explore:"EXPLORE SERVICES ↗",studio:"OUR STUDIO",offer:"WHAT WE CREATE",servicesTitle:'Creative <span class="silver">services.</span>',servicesDesc:"From building visual identities to creating engaging content. Choose the service that fits your needs.",all:"All services",branding:"Branding",graphic:"Graphic design",digital:"Digital content",visual:"Photo & 3D",workflow:"HOW WE WORK",processTitle:'From brief to <span class="silver">brilliant.</span>',processDesc:"A clear workflow that turns every idea into a thoughtful result.",discover:"DISCOVER",step1Title:"Tell us your idea.",step1Desc:"Share your needs, references, and the design goals you want to achieve.",create:"CREATE",step2Title:"We make it real.",step2Desc:"We develop the concept into purposeful, consistent, detail-driven visuals.",deliver:"DELIVER",step3Title:"Ready to launch.",step3Desc:"Your final files are delivered in the agreed formats, ready to use.",aboutKicker:"A LITTLE ABOUT US",aboutTitle:'Creative minds.<br><span class="silver">Clear purpose.</span>',aboutDesc:"FLUMÉRA began with the idea of something that keeps flowing and evolving. We believe design is more than appearance: it communicates, builds character, and creates experiences. Every work starts with a simple idea, shaped with intention and attention to detail.",project:"HAVE A PROJECT IN MIND?",ctaTitle:"Let's make it remarkable.",ctaDesc:"Tell us about your creative needs. Let's start your next project together.",start:"START A PROJECT ↗",yourCart:"Your cart",total:"Estimated total",checkout:"CHECKOUT VIA WHATSAPP ↗",empty:"Your cart is empty. Explore our creative services to get started.",added:"Service added to cart ✦",emptyToast:"Your cart is empty",from:"From",order:"Hello FLUMÉRA! I'm interested in ordering these creative services:",orderEnd:"Please share the brief requirements, revision details, and estimated timeline. Thank you!",contactMsg:"Hello FLUMÉRA! I'd like to ask about your design and creative services.",made:"MADE FOR YOUR IDEAS",items:[["Logo & Brand Identity","Primary logo, logo variations, color palette, and visual identity guidelines."],["Social Media Design","Feed and story designs for a consistent social media presence."],["Poster & Flyer Design","Promotional, event, or campaign visuals with clear, engaging layouts."],["Photo Editing","Natural photo retouching, color grading, and image enhancement."],["Video Editing","Short-form video editing for content, promotions, and brand needs."],["3D Design & Visuals","3D object visualization and compositions for creative projects."],["Packaging Design","Attractive, functional packaging aligned with your product's character."],["Brand Social Kit","A collection of brand visual assets for digital communication."],["Presentation Design","Professional, polished presentation layouts that are easy to follow."]]}}
-const services=[["branding",350000,"BRAND"],["digital",150000,"SOCIAL"],["graphic",100000,"POSTER"],["visual",75000,"RETOUCH"],["visual",200000,"VIDEO"],["visual",250000,"3D VISUAL"],["graphic",225000,"PACKAGE"],["branding",275000,"IDENTITY"],["graphic",175000,"PRESENT"]];
-let lang="en",cart=[];
-function detect(){let l=(navigator.languages?.[0]||navigator.language||"en").toLowerCase();return l.startsWith("id")?"id":"en"}
-function t(k){return text[lang][k]}
-function applyLanguage(choice){lang=choice==="auto"?detect():choice;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>{let k=el.dataset.t;if(t(k))el.textContent=t(k)});document.querySelectorAll("[data-t-html]").forEach(el=>{let k=el.dataset.tHtml;if(t(k))el.innerHTML=t(k)});document.getElementById("lang").value=choice;render();drawCart();document.getElementById("contactWA").href=wa(t("contactMsg"))}
-const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-const grid=document.getElementById("grid");
-function render(filter="all"){grid.innerHTML=services.map((s,i)=>({s,i})).filter(x=>filter==="all"||x.s[0]===filter).map(({s,i})=>`<article class="card"><div class="art"><small>FL / 0${i+1}</small><strong>${s[2]}</strong></div><div class="body"><div class="row"><h3>${t("items")[i][0]}</h3></div><p>${t("items")[i][1]}</p><div class="row"><span class="price">${t("from")} ${money(s[1])}</span><button class="add" data-add="${i}">+</button></div></div></article>`).join("");watch()}
-function drawCart(){document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("sum").textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));document.getElementById("items").innerHTML=cart.length?cart.map(x=>`<div class="item"><div><strong>${t("items")[x.id][0]}</strong><small>${t("from")} ${money(x.price)}</small><div class="qty"><button data-q="${x.id}" data-d="-1">−</button>${x.qty}<button data-q="${x.id}" data-d="1">+</button></div></div><strong>${money(x.price*x.qty)}</strong></div>`).join(""):`<div class="empty">${t("empty")}</div>`}
-function wa(msg){return `https://wa.me/?text=${encodeURIComponent(msg)}`}
-function toast(msg){let e=document.getElementById("toast");e.textContent=msg;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)}
-grid.addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(!b)return;let id=+b.dataset.add,x=cart.find(v=>v.id===id);if(x)x.qty++;else cart.push({id,price:services[id][1],qty:1});drawCart();toast(t("added"))});
-document.getElementById("items").addEventListener("click",e=>{let b=e.target.closest("[data-q]");if(!b)return;let x=cart.find(v=>v.id===+b.dataset.q);x.qty+=+b.dataset.d;if(x.qty<1)cart=cart.filter(v=>v!==x);drawCart()});
-document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render(b.dataset.filter)});
-function open(){drawer.classList.add("open");overlay.classList.add("open")}function close(){drawer.classList.remove("open");overlay.classList.remove("open")}
-const drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");document.getElementById("openCart").onclick=open;document.getElementById("close").onclick=close;overlay.onclick=close;
-document.getElementById("checkout").onclick=()=>{if(!cart.length){toast(t("emptyToast"));return}let detail=cart.map(x=>`• ${t("items")[x.id][0]} x${x.qty} — ${money(x.price*x.qty)}`).join("\n"),sum=cart.reduce((a,x)=>a+x.price*x.qty,0);const url=wa(`${t("order")}\n\n${detail}\n\n${t("total")}: ${money(sum)}\n\n${t("orderEnd")}`);if(url)window.open(url,"_blank","noopener")};
-document.getElementById("lang").addEventListener("change",e=>{localStorage.setItem("flumera-language",e.target.value);applyLanguage(e.target.value)});
-document.getElementById("menu").onclick=()=>document.getElementById("links").classList.toggle("open");document.querySelectorAll(".links a").forEach(a=>a.onclick=()=>document.getElementById("links").classList.remove("open"));
-document.getElementById("contactWA").addEventListener("click",e=>{e.preventDefault();const url=wa(t("contactMsg"));if(url)window.open(url,"_blank","noopener")});
-document.getElementById("year").textContent=new Date().getFullYear();
-let observer;function watch(){if(observer)observer.disconnect();observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal,.card").forEach(x=>observer.observe(x))}
-let saved=localStorage.getItem("flumera-language")||"auto";applyLanguage(saved);watch();
-</script></body></html>
+// ============================================================
+// FLUMÉRA — Creative Studio
+// Main interactions: language, catalog, cart, and WhatsApp.
+// ============================================================
+
+// Translation content for Indonesian and English.
+const text = {
+    id: {
+        home: "BERANDA",
+        services: "LAYANAN",
+        process: "PROSES",
+        about: "TENTANG",
+        contact: "KONTAK",
+        cart: "Keranjang",
+        kicker: "Studio kreatif independen",
+        heroTitle: 'Desain yang<br>memberi <span>dampak.</span>',
+        heroDesc: "Ruang kreatif untuk ide yang ingin tampil lebih kuat. FLUMÉRA membantu brand, bisnis, dan proyek personal hadir dengan visual yang berkarakter, rapi, dan berkesan.",
+        explore: "JELAJAHI LAYANAN ↗",
+        studio: "STUDIO KAMI",
+        offer: "APA YANG KAMI BUAT",
+        servicesTitle: 'Layanan <span class="silver">kreatif.</span>',
+        servicesDesc: "Dari membangun identitas visual hingga menciptakan konten yang menarik. Pilih layanan sesuai kebutuhanmu.",
+        all: "Semua layanan",
+        branding: "Branding",
+        graphic: "Desain grafis",
+        digital: "Konten digital",
+        visual: "Foto & 3D",
+        workflow: "CARA KAMI BEKERJA",
+        processTitle: 'Dari brief menjadi <span class="silver">luar biasa.</span>',
+        processDesc: "Alur kerja yang jelas agar setiap ide berkembang menjadi hasil yang tepat sasaran.",
+        discover: "TEMUKAN",
+        step1Title: "Ceritakan idemu.",
+        step1Desc: "Ceritakan kebutuhan, referensi, dan tujuan desain yang ingin kamu capai.",
+        create: "KREASIKAN",
+        step2Title: "Kami wujudkan.",
+        step2Desc: "Konsep dikembangkan menjadi visual yang terarah, konsisten, dan detail.",
+        deliver: "SERAHKAN",
+        step3Title: "Siap digunakan.",
+        step3Desc: "Hasil akhir dikirim dalam format yang disepakati dan siap digunakan.",
+        aboutKicker: "SEDIKIT TENTANG KAMI",
+        aboutTitle: 'Pikiran kreatif.<br><span class="silver">Tujuan yang jelas.</span>',
+        aboutDesc: "FLUMÉRA berangkat dari gagasan tentang sesuatu yang terus mengalir dan berkembang. Kami percaya desain bukan hanya soal tampilan, tetapi juga tentang menyampaikan pesan, membangun karakter, dan menciptakan pengalaman. Setiap karya dimulai dari ide sederhana, lalu dibentuk dengan perhatian pada detail.",
+        project: "PUNYA PROYEK DALAM PIKIRAN?",
+        ctaTitle: "Mari buat sesuatu yang berkesan.",
+        ctaDesc: "Ceritakan kebutuhan kreatifmu. Mari mulai proyek berikutnya bersama FLUMÉRA.",
+        start: "MULAI PROYEK ↗",
+        yourCart: "Keranjangmu",
+        total: "Estimasi total",
+        checkout: "CHECKOUT VIA WHATSAPP ↗",
+        empty: "Keranjangmu masih kosong. Pilih layanan kreatif yang kamu butuhkan.",
+        added: "Layanan ditambahkan ke keranjang ✦",
+        emptyToast: "Keranjang masih kosong",
+        from: "Mulai",
+        order: "Halo FLUMÉRA! Saya tertarik memesan layanan kreatif berikut:",
+        orderEnd: "Mohon info detail brief, revisi, dan estimasi pengerjaan. Terima kasih!",
+        contactMsg: "Halo FLUMÉRA! Saya ingin konsultasi mengenai jasa desain dan kreatif.",
+        made: "DIBUAT UNTUK IDE ANDA",
+        items: [
+            [
+                "Logo & Identitas Brand",
+                "Logo utama, variasi logo, palet warna, dan panduan identitas visual."
+            ],
+            [
+                "Desain Media Sosial",
+                "Desain feed dan story untuk tampilan media sosial yang konsisten."
+            ],
+            [
+                "Desain Poster & Flyer",
+                "Visual promosi, acara, atau kampanye dengan tata letak komunikatif."
+            ],
+            [
+                "Edit Foto",
+                "Retouch, color grading, dan penyempurnaan foto secara natural."
+            ],
+            [
+                "Edit Video",
+                "Editing video pendek untuk konten, promosi, dan kebutuhan brand."
+            ],
+            [
+                "Desain & Visual 3D",
+                "Visualisasi objek dan komposisi 3D untuk kebutuhan kreatif."
+            ],
+            [
+                "Desain Kemasan",
+                "Desain kemasan yang menarik, fungsional, dan sesuai karakter produk."
+            ],
+            [
+                "Paket Aset Sosial Brand",
+                "Paket aset visual brand untuk kebutuhan komunikasi digital."
+            ],
+            [
+                "Desain Presentasi",
+                "Tata letak presentasi profesional, rapi, dan mudah dipahami."
+            ]
+        ]
+    },
+    en: {
+        home: "HOME",
+        services: "SERVICES",
+        process: "PROCESS",
+        about: "ABOUT",
+        contact: "CONTACT",
+        cart: "Cart",
+        kicker: "Independent creative studio",
+        heroTitle: 'Design that<br>makes an <span>impact.</span>',
+        heroDesc: "A creative space for ideas that deserve to stand out. FLUMÉRA helps brands, businesses, and personal projects come to life with distinctive, polished, and memorable visuals.",
+        explore: "EXPLORE SERVICES ↗",
+        studio: "OUR STUDIO",
+        offer: "WHAT WE CREATE",
+        servicesTitle: 'Creative <span class="silver">services.</span>',
+        servicesDesc: "From building visual identities to creating engaging content. Choose the service that fits your needs.",
+        all: "All services",
+        branding: "Branding",
+        graphic: "Graphic design",
+        digital: "Digital content",
+        visual: "Photo & 3D",
+        workflow: "HOW WE WORK",
+        processTitle: 'From brief to <span class="silver">brilliant.</span>',
+        processDesc: "A clear workflow that turns every idea into a thoughtful result.",
+        discover: "DISCOVER",
+        step1Title: "Tell us your idea.",
+        step1Desc: "Share your needs, references, and the design goals you want to achieve.",
+        create: "CREATE",
+        step2Title: "We make it real.",
+        step2Desc: "We develop the concept into purposeful, consistent, detail-driven visuals.",
+        deliver: "DELIVER",
+        step3Title: "Ready to launch.",
+        step3Desc: "Your final files are delivered in the agreed formats, ready to use.",
+        aboutKicker: "A LITTLE ABOUT US",
+        aboutTitle: 'Creative minds.<br><span class="silver">Clear purpose.</span>',
+        aboutDesc: "FLUMÉRA began with the idea of something that keeps flowing and evolving. We believe design is more than appearance: it communicates, builds character, and creates experiences. Every work starts with a simple idea, shaped with intention and attention to detail.",
+        project: "HAVE A PROJECT IN MIND?",
+        ctaTitle: "Let's make it remarkable.",
+        ctaDesc: "Tell us about your creative needs. Let's start your next project together.",
+        start: "START A PROJECT ↗",
+        yourCart: "Your cart",
+        total: "Estimated total",
+        checkout: "CHECKOUT VIA WHATSAPP ↗",
+        empty: "Your cart is empty. Explore our creative services to get started.",
+        added: "Service added to cart ✦",
+        emptyToast: "Your cart is empty",
+        from: "From",
+        order: "Hello FLUMÉRA! I'm interested in ordering these creative services:",
+        orderEnd: "Please share the brief requirements, revision details, and estimated timeline. Thank you!",
+        contactMsg: "Hello FLUMÉRA! I'd like to ask about your design and creative services.",
+        made: "MADE FOR YOUR IDEAS",
+        items: [
+            [
+                "Logo & Brand Identity",
+                "Primary logo, logo variations, color palette, and visual identity guidelines."
+            ],
+            [
+                "Social Media Design",
+                "Feed and story designs for a consistent social media presence."
+            ],
+            [
+                "Poster & Flyer Design",
+                "Promotional, event, or campaign visuals with clear, engaging layouts."
+            ],
+            [
+                "Photo Editing",
+                "Natural photo retouching, color grading, and image enhancement."
+            ],
+            [
+                "Video Editing",
+                "Short-form video editing for content, promotions, and brand needs."
+            ],
+            [
+                "3D Design & Visuals",
+                "3D object visualization and compositions for creative projects."
+            ],
+            [
+                "Packaging Design",
+                "Attractive, functional packaging aligned with your product's character."
+            ],
+            [
+                "Brand Social Kit",
+                "A collection of brand visual assets for digital communication."
+            ],
+            [
+                "Presentation Design",
+                "Professional, polished presentation layouts that are easy to follow."
+            ]
+        ]
+    }
+};
+
+// Catalog data: [category, starting price, visual label].
+const services = [
+    ["branding", 350000, "BRAND"],
+    ["digital", 150000, "SOCIAL"],
+    ["graphic", 100000, "POSTER"],
+    ["visual", 75000, "RETOUCH"],
+    ["visual", 200000, "VIDEO"],
+    ["visual", 250000, "3D VISUAL"],
+    ["graphic", 225000, "PACKAGE"],
+    ["branding", 275000, "IDENTITY"],
+    ["graphic", 175000, "PRESENT"]
+];
+
+// Application state.
+let lang = "en";
+let cart = [];
+let observer;
+
+// Cache frequently used DOM elements.
+const grid = document.getElementById("grid");
+const drawer = document.getElementById("drawer");
+const overlay = document.getElementById("overlay");
+const cartItems = document.getElementById("items");
+const languageSelect = document.getElementById("lang");
+const contactButton = document.getElementById("contactWA");
+
+// ------------------------------------------------------------
+// Helpers
+// ------------------------------------------------------------
+
+function detectLanguage() {
+    const browserLanguage = (
+        navigator.languages?.[0] || navigator.language || "en"
+    ).toLowerCase();
+
+    return browserLanguage.startsWith("id") ? "id" : "en";
+}
+
+function translate(key) {
+    return text[lang][key];
+}
+
+function formatMoney(amount) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+// Without a business number, WhatsApp opens the contact-selection screen.
+function createWhatsAppUrl(message) {
+    return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("on");
+
+    window.setTimeout(() => {
+        toast.classList.remove("on");
+    }, 1900);
+}
+
+// ------------------------------------------------------------
+// Language
+// ------------------------------------------------------------
+
+function applyLanguage(choice) {
+    lang = choice === "auto" ? detectLanguage() : choice;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-t]").forEach((element) => {
+        const key = element.dataset.t;
+        const translatedValue = translate(key);
+
+        if (translatedValue) {
+            element.textContent = translatedValue;
+        }
+    });
+
+    document.querySelectorAll("[data-t-html]").forEach((element) => {
+        const key = element.dataset.tHtml;
+        const translatedValue = translate(key);
+
+        if (translatedValue) {
+            element.innerHTML = translatedValue;
+        }
+    });
+
+    languageSelect.value = choice;
+    renderServices();
+    renderCart();
+    contactButton.href = createWhatsAppUrl(translate("contactMsg"));
+}
+
+// ------------------------------------------------------------
+// Service catalog
+// ------------------------------------------------------------
+
+function renderServices(filter = "all") {
+    const visibleServices = services
+        .map((service, index) => ({ service, index }))
+        .filter(({ service }) => filter === "all" || service[0] === filter);
+
+    grid.innerHTML = visibleServices.map(({ service, index }) => `
+        <article class="card">
+            <div class="art">
+                <small>FL / 0${index + 1}</small>
+                <strong>${service[2]}</strong>
+            </div>
+            <div class="body">
+                <div class="row">
+                    <h3>${translate("items")[index][0]}</h3>
+                </div>
+                <p>${translate("items")[index][1]}</p>
+                <div class="row">
+                    <span class="price">
+                        ${translate("from")} ${formatMoney(service[1])}
+                    </span>
+                    <button
+                        class="add"
+                        type="button"
+                        data-add="${index}"
+                        aria-label="Add ${translate("items")[index][0]} to cart"
+                    >+</button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+
+    observeAnimatedElements();
+}
+
+// ------------------------------------------------------------
+// Shopping cart
+// ------------------------------------------------------------
+
+function renderCart() {
+    const totalQuantity = cart.reduce((total, item) => total + item.qty, 0);
+    const totalPrice = cart.reduce(
+        (total, item) => total + item.price * item.qty,
+        0
+    );
+
+    document.getElementById("count").textContent = totalQuantity;
+    document.getElementById("sum").textContent = formatMoney(totalPrice);
+
+    cartItems.innerHTML = cart.length
+        ? cart.map((item) => `
+            <div class="item">
+                <div>
+                    <strong>${translate("items")[item.id][0]}</strong>
+                    <small>${translate("from")} ${formatMoney(item.price)}</small>
+                    <div class="qty">
+                        <button
+                            type="button"
+                            data-q="${item.id}"
+                            data-d="-1"
+                            aria-label="Decrease quantity"
+                        >−</button>
+                        <span>${item.qty}</span>
+                        <button
+                            type="button"
+                            data-q="${item.id}"
+                            data-d="1"
+                            aria-label="Increase quantity"
+                        >+</button>
+                    </div>
+                </div>
+                <strong>${formatMoney(item.price * item.qty)}</strong>
+            </div>
+        `).join("")
+        : `<div class="empty">${translate("empty")}</div>`;
+}
+
+function addToCart(serviceId) {
+    const existingItem = cart.find((item) => item.id === serviceId);
+
+    if (existingItem) {
+        existingItem.qty += 1;
+    } else {
+        cart.push({
+            id: serviceId,
+            price: services[serviceId][1],
+            qty: 1
+        });
+    }
+
+    renderCart();
+    showToast(translate("added"));
+}
+
+function updateCartQuantity(serviceId, change) {
+    const item = cart.find((cartItem) => cartItem.id === serviceId);
+
+    if (!item) return;
+
+    item.qty += change;
+
+    if (item.qty <= 0) {
+        cart = cart.filter((cartItem) => cartItem !== item);
+    }
+
+    renderCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        showToast(translate("emptyToast"));
+        return;
+    }
+
+    const orderDetails = cart.map((item) => {
+        const itemName = translate("items")[item.id][0];
+        const itemTotal = formatMoney(item.price * item.qty);
+        return `• ${itemName} x${item.qty} — ${itemTotal}`;
+    }).join("\n");
+
+    const orderTotal = cart.reduce(
+        (total, item) => total + item.price * item.qty,
+        0
+    );
+
+    const message = [
+        translate("order"),
+        "",
+        orderDetails,
+        "",
+        `${translate("total")}: ${formatMoney(orderTotal)}`,
+        "",
+        translate("orderEnd")
+    ].join("\n");
+
+    window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+}
+
+// ------------------------------------------------------------
+// Cart drawer and navigation
+// ------------------------------------------------------------
+
+function openCart() {
+    drawer.classList.add("open");
+    overlay.classList.add("open");
+}
+
+function closeCart() {
+    drawer.classList.remove("open");
+    overlay.classList.remove("open");
+}
+
+function toggleMobileMenu() {
+    document.getElementById("links").classList.toggle("open");
+}
+
+// ------------------------------------------------------------
+// Scroll reveal animations
+// ------------------------------------------------------------
+
+function observeAnimatedElements() {
+    if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".reveal, .card").forEach((element) => {
+            element.classList.add("show");
+        });
+        return;
+    }
+
+    if (observer) {
+        observer.disconnect();
+    }
+
+    observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal, .card").forEach((element) => {
+        observer.observe(element);
+    });
+}
+
+// ------------------------------------------------------------
+// Event listeners
+// ------------------------------------------------------------
+
+grid.addEventListener("click", (event) => {
+    const addButton = event.target.closest("[data-add]");
+    if (!addButton) return;
+
+    addToCart(Number(addButton.dataset.add));
+});
+
+cartItems.addEventListener("click", (event) => {
+    const quantityButton = event.target.closest("[data-q]");
+    if (!quantityButton) return;
+
+    updateCartQuantity(
+        Number(quantityButton.dataset.q),
+        Number(quantityButton.dataset.d)
+    );
+});
+
+document.getElementById("filters").addEventListener("click", (event) => {
+    const filterButton = event.target.closest("[data-filter]");
+    if (!filterButton) return;
+
+    document.querySelectorAll(".filter").forEach((button) => {
+        button.classList.toggle("active", button === filterButton);
+    });
+
+    renderServices(filterButton.dataset.filter);
+});
+
+document.getElementById("openCart").addEventListener("click", openCart);
+document.getElementById("close").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.getElementById("checkout").addEventListener("click", checkout);
+document.getElementById("menu").addEventListener("click", toggleMobileMenu);
+
+languageSelect.addEventListener("change", (event) => {
+    const choice = event.target.value;
+    localStorage.setItem("flumera-language", choice);
+    applyLanguage(choice);
+});
+
+document.querySelectorAll(".links a").forEach((link) => {
+    link.addEventListener("click", () => {
+        document.getElementById("links").classList.remove("open");
+    });
+});
+
+contactButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.open(
+        createWhatsAppUrl(translate("contactMsg")),
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+
+// ------------------------------------------------------------
+// Initial setup
+// ------------------------------------------------------------
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const savedLanguage = localStorage.getItem("flumera-language") || "auto";
+applyLanguage(savedLanguage);
+observeAnimatedElements();
+
+</script>
+</body>
+</html>
